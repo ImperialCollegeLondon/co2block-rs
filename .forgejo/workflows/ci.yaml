@@ -1,0 +1,14 @@
+on: [push]
+jobs:
+  ci:
+    runs-on: codeberg-medium
+    steps:
+      - uses: https://github.com/actions/checkout@v7
+      - uses: https://github.com/cachix/install-nix-action@v31
+      - uses: https://github.com/cachix/cachix-action@v16
+        with:
+          name: devenv
+      - run: nix profile add nixpkgs#devenv
+      - run: devenv build shell
+      - shell: devenv shell -- {0}
+        run: ci
