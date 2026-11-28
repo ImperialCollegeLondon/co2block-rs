@@ -29,13 +29,17 @@ pub extern crate serde;
 #[cfg(feature = "rayon")]
 #[macro_export]
 macro_rules! maybe_par_iter {
-    ($iterable:expr) => {{ $iterable.into_iter().par_bridge() }};
+    ($iterable:expr) => {{
+        $iterable.into_iter().par_bridge()
+    }};
 }
 /// sequential iterator when `rayon` feature is *off*
 #[cfg(not(feature = "rayon"))]
 #[macro_export]
 macro_rules! maybe_par_iter {
-    ($iterable:expr) => {{ $iterable.into_iter() }};
+    ($iterable:expr) => {{
+        $iterable.into_iter()
+    }};
 }
 
 /// Global allocator provided by [`mimalloc`] crate.

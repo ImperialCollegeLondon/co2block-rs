@@ -261,7 +261,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "co2block"
-version = "2026.11.30"
+version = "2026.11.28"
 dependencies = [
  "anyhow",
  "arbitrary",
@@ -288,7 +288,7 @@ dependencies = [
 
 [[package]]
 name = "co2block-cli"
-version = "0.0.0"
+version = "2026.11.28"
 dependencies = [
  "co2block",
 ]
@@ -1070,7 +1070,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "mex"
-version = "0.1.0"
+version = "2026.11.28"
 dependencies = [
  "co2block",
  "rustmex",

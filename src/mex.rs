@@ -3,9 +3,9 @@ use crate::{
     units::megaton_per_year,
 };
 use rustmex::{
-    MatlabClass as _,
     numeric::{MutNumericArray as _, OwnedNumeric},
     structs::{OwnedStruct, ScalarStruct},
+    MatlabClass as _,
 };
 use std::{
     ffi::{CStr, CString},
@@ -16,7 +16,7 @@ use std::{
 unsafe extern "C" {
     fn mxCreateString(str_: *const c_char) -> *mut rustmex::mxArray;
     fn mxCreateDoubleMatrix_800(rows: usize, cols: usize, complexity: u32)
-    -> *mut rustmex::mxArray;
+        -> *mut rustmex::mxArray;
     #[cfg(feature = "api")]
     fn mxGetChars_800(array: *const rustmex::mxArray) -> *const u16;
 }
@@ -32,7 +32,7 @@ mod input {
     use crate::args::{Correction, NormalNonNegative};
     use crate::calc::BisectionDepth;
     use core::ffi::CStr;
-    use rustmex::{MatlabClass as _, char::CharArray, mxArray, structs::Struct};
+    use rustmex::{char::CharArray, mxArray, structs::Struct, MatlabClass as _};
     use uom::si::{
         f64::{Length, Time},
         length::{centimeter, kilometer},

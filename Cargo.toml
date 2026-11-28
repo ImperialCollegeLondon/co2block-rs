@@ -1,12 +1,18 @@
-[package]
-name = "co2block"
-version = "2026.11.30"
-edition = "2024"
-publish = false
-license = "MIT"
-
 [workspace]
 members = [".", "fuzz", "mex", "cli"]
+
+[workspace.package]
+version = "2026.11.28"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[package]
+name = "co2block"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
 
 [lib]
 name = "co2block"
@@ -17,19 +23,39 @@ path = "./src/lib.rs"
 default = ["validator"]
 serde = ["dep:serde", "dep:serde_with", "uom/serde", "insta/serde"]
 mimalloc = ["dep:mimalloc"]
-validator = ["dep:validator","uom/serde"] # TODO: remove this dependency altogether
+validator = [
+    "dep:validator",
+    "uom/serde",
+] # TODO: remove this dependency altogether
 arbitrary = ["dep:arbitrary"]
 csv = ["dep:csv"]
 builder = ["dep:bon"]
 rayon = ["dep:rayon"]
-api = ["dep:serde_json", "dep:yaml_serde", "dep:anyhow", "serde", "csv","builder"]
+api = [
+    "dep:serde_json",
+    "dep:yaml_serde",
+    "dep:anyhow",
+    "serde",
+    "csv",
+    "builder",
+]
 mex = ["dep:rustmex", "rustmex/matlab800", "serde"]
 
 [workspace.dependencies]
 rayon = "1.12.0"
-derive_more = { version = "2.1.1", features = ["as_ref", "deref", "from", "from_str", "index", "into","display"] }
+derive_more = { version = "2.1.1", features = [
+    "as_ref",
+    "deref",
+    "from",
+    "from_str",
+    "index",
+    "into",
+    "display",
+] }
 # Rayon workers must never allocate through MATLAB's memory manager.
-rustmex = { version = "0.6.4", default-features = false, features = ["matlab800"] }
+rustmex = { version = "0.6.4", default-features = false, features = [
+    "matlab800",
+] }
 
 [workspace.dependencies.arbitrary]
 version = "1.4.2"
@@ -46,7 +72,7 @@ clap = { version = "4.6.7", features = ["derive"], optional = true }
 rustmex = { workspace = true, optional = true }
 serde_json = { version = "1.0.154", optional = true }
 yaml_serde = { version = "0.10.7", optional = true }
-derive_more = {workspace = true}
+derive_more = { workspace = true }
 # noisy_float = { version = "0.2.1", features = ["serde"] }
 # typed_floats = { version = "1.0.7", features = ["ensure_no_undefined_behavior", "serde"] }
 # pyo3 = "0.29.3"
@@ -59,7 +85,7 @@ derive_more = {workspace = true}
 [dependencies.uom]
 version = "0.38.0"
 default-features = false
-features = ["std", "f64", "si" ]
+features = ["std", "f64", "si"]
 
 [dependencies.ordered-float]
 version = "5.5.0"
@@ -101,12 +127,12 @@ optional = true
 
 [dev-dependencies]
 insta = { version = "1.48.0", features = ["csv", "filters"] }
-criterion = {version = "0.8.2", features = ["html_reports"]}
+criterion = { version = "0.8.2", features = ["html_reports"] }
 
 [[bench]]
 name = "main"
 harness = false
-required-features = ["serde","csv","builder"]
+required-features = ["serde", "csv", "builder"]
 
 [[test]]
 name = "api"
@@ -137,24 +163,24 @@ strip = "none"
 
 [workspace.lints.rust]
 unused = { level = "warn" }
-absolute_paths_not_starting_with_crate = "warn"       #  fully qualified paths that start with a module name instead of `crate`, `self`, or an extern crate name
-ambiguous_negative_literals = "warn"                  #  ambiguous negative literals operations
-deprecated_in_future = "warn"                         #  detects use of items that will be deprecated in a future version
-deref_into_dyn_supertrait = "warn"                    #  `Deref` implementation with a supertrait trait object for output is shadowed by trait upcasting
-edition_2024_expr_fragment_specifier = "warn"         #  The `expr` fragment specifier will accept more expressions in the 2024 edition. To keep the existing behavior, use the
-elided_lifetimes_in_paths = "warn"                    #  hidden lifetime parameters in types are deprecated
-explicit_outlives_requirements = "warn"               #  outlives requirements can be inferred
-ffi_unwind_calls = "warn"                             #  call to foreign functions or function pointers with FFI_unwind ABI
-if_let_rescope = "warn"                               #  `if let` assigns a shorter lifetime to temporary values being pattern-matched against in Edition 2024 and rewriting in
-impl_trait_overcaptures = "warn"                      #  `impl Trait` will capture more lifetimes than possibly intended in edition 2024
-impl_trait_redundant_captures = "warn"                #  redundant precise-capturing `use<...>` syntax on an `impl Trait`
-keyword_idents_2018 = "warn"                          #  detects edition keywords being used as an identifier
-keyword_idents_2024 = "warn"                          #  detects edition keywords being used as an identifier
-let_underscore_drop = "warn"                          #  non_binding let on a type that has a destructor
-linker_info = "warn"                                  #  linker warnings known to be informational-only and not indicative of a problem
-macro_use_extern_crate = "warn"                       #  the `#[macro_use]` attribute is now deprecated in favor of using macros via the module system
-meta_variable_misuse = "warn"                         #  possible meta_variable misuse at macro definition
-missing_debug_implementations = "warn"                #  detects missing implementations of Debug
+absolute_paths_not_starting_with_crate = "warn" #  fully qualified paths that start with a module name instead of `crate`, `self`, or an extern crate name
+ambiguous_negative_literals = "warn"            #  ambiguous negative literals operations
+deprecated_in_future = "warn"                   #  detects use of items that will be deprecated in a future version
+deref_into_dyn_supertrait = "warn"              #  `Deref` implementation with a supertrait trait object for output is shadowed by trait upcasting
+# edition_2024_expr_fragment_specifier = "warn"   #  The `expr` fragment specifier will accept more expressions in the 2024 edition. To keep the existing behavior, use the
+elided_lifetimes_in_paths = "warn"      #  hidden lifetime parameters in types are deprecated
+explicit_outlives_requirements = "warn" #  outlives requirements can be inferred
+ffi_unwind_calls = "warn"               #  call to foreign functions or function pointers with FFI_unwind ABI
+if_let_rescope = "warn"                 #  `if let` assigns a shorter lifetime to temporary values being pattern-matched against in Edition 2024 and rewriting in
+impl_trait_overcaptures = "warn"        #  `impl Trait` will capture more lifetimes than possibly intended in edition 2024
+impl_trait_redundant_captures = "warn"  #  redundant precise-capturing `use<...>` syntax on an `impl Trait`
+keyword_idents_2018 = "warn"            #  detects edition keywords being used as an identifier
+keyword_idents_2024 = "warn"            #  detects edition keywords being used as an identifier
+let_underscore_drop = "warn"            #  non_binding let on a type that has a destructor
+linker_info = "warn"                    #  linker warnings known to be informational-only and not indicative of a problem
+macro_use_extern_crate = "warn"         #  the `#[macro_use]` attribute is now deprecated in favor of using macros via the module system
+meta_variable_misuse = "warn"           #  possible meta_variable misuse at macro definition
+missing_debug_implementations = "warn"  #  detects missing implementations of Debug
 # TODO: enable and document everything
 # missing_docs = "warn"                                 #  detects missing documentation for public members
 missing_unsafe_on_extern = "warn"                     #  detects missing unsafe keyword on extern declarations

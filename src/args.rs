@@ -1,7 +1,7 @@
 use crate::{
     calc::{
-        NordbottenCoeff, calc_correction, calc_equiv_plume_ext, calc_influence_radius,
-        calc_limit_pressure, calc_limit_rate, calc_plume_ext, reservoir_radius,
+        calc_correction, calc_equiv_plume_ext, calc_influence_radius, calc_limit_pressure,
+        calc_limit_rate, calc_plume_ext, reservoir_radius, NordbottenCoeff,
     },
     eos::{brine_viscosity, gas_density, gas_viscosity},
     units::Permeability,
@@ -22,7 +22,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[cfg(feature = "serde")]
 use uom::fmt::DisplayStyle;
 use uom::si::{
-    Quantity,
     angle::degree,
     compressibility_coefficient::per_megapascal,
     f64::*,
@@ -31,6 +30,7 @@ use uom::si::{
     ratio::{part_per_million, ratio},
     temperature_gradient::kelvin_per_kilometer,
     thermodynamic_temperature::degree_celsius,
+    Quantity,
 };
 #[cfg(feature = "validator")]
 use validator::ValidationErrors;

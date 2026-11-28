@@ -2,7 +2,7 @@
 //! Main benchmark
 use co2block::{
     args::{Correction, InjectionParams, InputReservoirParams, ReservoirParams},
-    calc::{BisectionDepth, explore},
+    calc::{explore, BisectionDepth},
     csv::Reader,
     uom::si::{
         f64::{Length, MassRate, Time},
@@ -11,7 +11,7 @@ use co2block::{
     },
 };
 use core::{hint::black_box, time::Duration};
-use criterion::{Criterion, criterion_group, criterion_main};
+use criterion::{criterion_group, criterion_main, Criterion};
 
 fn global_study_single_thread(crit: &mut Criterion) {
     let records: Vec<ReservoirParams> = Reader::from_path("tests/global-study.csv")

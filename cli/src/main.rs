@@ -2,7 +2,7 @@
 
 #![allow(clippy::print_stdout, reason = "this is a cli tool")]
 use co2block::{
-    api::{Args, Output, OutputFormat::Serialized, api},
+    api::{api, Args, Output, OutputFormat::Serialized},
     clap::Parser as _,
 };
 use core::error::Error;

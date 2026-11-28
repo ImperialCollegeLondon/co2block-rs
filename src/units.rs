@@ -5,37 +5,37 @@ use crate::args::arbitrary_uom;
 #[cfg(feature = "arbitrary")]
 use arbitrary::Arbitrary;
 use uom::{
-    Kind,
     si::{
-        Dimension, Quantity, Units, amount_of_substance::mole, electric_current::ampere, f64::Area,
-        length::meter, luminous_intensity::candela, mass::kilogram,
-        thermodynamic_temperature::kelvin, time::second,
+        amount_of_substance::mole, electric_current::ampere, f64::Area, length::meter,
+        luminous_intensity::candela, mass::kilogram, thermodynamic_temperature::kelvin,
+        time::second, Dimension, Quantity, Units,
     },
     typenum::*,
+    Kind,
 };
 
 /// Pressure gradient [`Quantity`] alias
 pub type PressureGradient = Quantity<
     dyn Dimension<
-            L = N2,
-            M = P1,
-            T = N2,
-            I = Z0,
-            Th = Z0,
-            N = Z0,
-            J = Z0,
-            Kind = dyn Kind + 'static,
-        >,
+        L = N2,
+        M = P1,
+        T = N2,
+        I = Z0,
+        Th = Z0,
+        N = Z0,
+        J = Z0,
+        Kind = dyn Kind + 'static,
+    >,
     dyn Units<
-            f64,
-            length = meter,
-            mass = kilogram,
-            time = second,
-            electric_current = ampere,
-            thermodynamic_temperature = kelvin,
-            amount_of_substance = mole,
-            luminous_intensity = candela,
-        >,
+        f64,
+        length = meter,
+        mass = kilogram,
+        time = second,
+        electric_current = ampere,
+        thermodynamic_temperature = kelvin,
+        amount_of_substance = mole,
+        luminous_intensity = candela,
+    >,
     f64,
 >;
 

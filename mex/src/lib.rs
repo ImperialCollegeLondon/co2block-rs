@@ -1,6 +1,6 @@
 use co2block::{
     api::*,
-    mex::{MexRuns, map_error},
+    mex::{map_error, MexRuns},
 };
 use rustmex::MatlabClass as _;
 
