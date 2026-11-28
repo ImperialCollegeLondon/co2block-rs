@@ -130,3 +130,4 @@ More at: <https://citation-file-format.github.io/>
   - [ ] `orx` instead of `rayon`
   - [ ] GPU backend
 - [ ] WebAssembly build to work from a browser
+- [ ] Add open boundary conditions
