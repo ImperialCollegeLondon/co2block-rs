@@ -169,7 +169,7 @@ fn set_limit_rates(s: &mut OwnedStruct, i: usize, lr: LimitRates) -> rustmex::Re
     let rates = double_column(
         rates
             .iter()
-            .map(|r| r.map_or(f64::NAN, |rate| rate.get::<megaton_per_year>() * 1e6)),
+            .map(|r| r.map_or(f64::NAN, |rate| rate.get::<megaton_per_year>())),
     )?;
     drop(s.set(i, c"placement_step_km", step).map_err(map_error)?);
     drop(s.set(i, c"rates_mt_per_y", rates).map_err(map_error)?);

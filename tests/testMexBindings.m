@@ -1,4 +1,4 @@
-function testMexBindings()
+function snapshot_check = testMexBindings()
 T = 10:10:150;
 
 tic;
