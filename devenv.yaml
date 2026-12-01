@@ -1,4 +1,10 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
 inputs:
+  crate2nix:
+    url: github:nix-community/crate2nix
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
   rust-overlay:
@@ -6,10 +12,3 @@ inputs:
     inputs:
       nixpkgs:
         follows: nixpkgs
-  # fenix:
-  #   url: github:nix-community/fenix
-  #   inputs:
-  #     nixpkgs:
-  #       follows: nixpkgs
-# nixpkgs:
-#   allow_broken: true

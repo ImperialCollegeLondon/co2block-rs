@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -234,4 +235,15 @@
         exec "$DEVENV_ROOT/target/release/co2block-cli" "$@"
       '';
     };
+
+  outputs = {
+    workspace =
+      let
+        cargoNix = inputs.crate2nix.tools.${pkgs.stdenvNoCC.system}.generatedCargoNix {
+          name = "co2block-rs-workspace";
+          src = ./.;
+        };
+      in
+      (pkgs.callPackage cargoNix { featureUnification = "workspace"; }).allWorkspaceMembers;
+  };
 }
