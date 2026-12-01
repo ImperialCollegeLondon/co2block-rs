@@ -106,10 +106,10 @@
           "fuzz:run" = rec {
             exec = "cargo fuzz run fuzz ${input.args}";
             input = rec {
-              args = "-O --jobs ${jobs} -- -rss_limit_mb=${rss_limit_mb} -max_len=${max_len} -print_final_stats=1 -max_total_time=360";
-              jobs = "1";
-              rss_limit_mb = "2048";
-              max_len = "1024";
+              args = "-O --jobs ${jobs} -- -rss_limit_mb=${rss_limit_mb} -max_len=${max_len} -print_final_stats=1 -max_total_time=3600";
+              jobs = "4";
+              rss_limit_mb = "4096";
+              max_len = "2048";
             };
           };
           "fuzz:cmin".exec = "cargo fuzz cmin fuzz";
