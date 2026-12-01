@@ -132,7 +132,7 @@ fn api_impl(
 
     let mut csv_reader = csv::Reader::from_path(input_csv)?;
 
-    let results = maybe_par_iter!(csv_reader.deserialize().enumerate())
+    let mut results = maybe_par_iter!(csv_reader.deserialize().enumerate())
         .map(|(idx, maybe_record)| -> Result<_, String> {
             let input: InputReservoirParams = match maybe_record {
                 Ok(input) => input,
@@ -147,9 +147,18 @@ fn api_impl(
                     .map_err(|err: validator::ValidationErrors| err.to_string())?,
             );
             let explored_steps = args.clone().injection(inj_args.clone()).build().explore();
-            Ok((name, explored_steps))
+            Ok((idx, name, explored_steps))
         })
         .filter_map(Result::<_, _>::ok)
+        .collect::<Vec<_>>();
+
+    // restore original order
+    results.sort_by_key(|triple| triple.0);
+
+    // remove the sorting key
+    let results = results
+        .into_iter()
+        .map(|(_, name, explored)| (name, explored))
         .collect::<Vec<_>>();
 
     Ok(match api_output_format {

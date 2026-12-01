@@ -81,7 +81,7 @@
           "mex:build".exec = ''
             set -e
             cd "$DEVENV_ROOT"
-            cargo build -p mex --lib --release \
+            cargo build -p mex --lib --release --features rayon \
               -Z unstable-options --artifact-dir target/
           '';
           "mex:rename" = {
