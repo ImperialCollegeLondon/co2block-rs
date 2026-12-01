@@ -6,7 +6,7 @@ use crate::{
     eos::{brine_viscosity, gas_density, gas_viscosity},
     units::Permeability,
 };
-// FIXME: split into smaller files
+// TODO: split the module into smaller files
 // TODO: reduce the public api surface to preserve invariants
 #[cfg(feature = "serde")]
 use crate::units::permeability::milli_darcy;
@@ -290,7 +290,7 @@ impl DomainParams {
     }
 }
 
-// FIXME: make inner type valid by construction, less code
+// TODO: make inner type valid by construction, less code
 #[derive(Debug, Clone, derive_more::Into)]
 pub struct ValidDomainParams(#[into] DomainParams);
 

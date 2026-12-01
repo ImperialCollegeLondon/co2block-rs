@@ -1,7 +1,7 @@
 //! Computational core module
 #[cfg(feature = "serde")]
 use crate::units::megaton_per_year;
-// FIXME: inline the functions that are only refernce once inside an impl (move impls here)
+// TODO: inline the functions that are only refernce once inside an impl (move impls here)
 use crate::{
     args::{
         Correction, DomainParams, InjectionParams, NormalNonNegative, ReservoirParams, RockParams,
