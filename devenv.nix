@@ -167,6 +167,10 @@
             exit 1
           fi
         '';
+        before = [
+          "ci:audit"
+          "ci:check"
+        ];
       };
 
       "ci:fmt".exec = "cargo fmt --check";
