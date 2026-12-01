@@ -3,12 +3,40 @@ jobs:
   ci:
     runs-on: codeberg-medium
     steps:
-      - uses: https://github.com/actions/checkout@v7
-      - uses: https://github.com/cachix/install-nix-action@v31
-      - uses: https://github.com/cachix/cachix-action@v16
+      - name: Checkout repository
+        uses: https://github.com/actions/checkout@v7
+
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v31
+
+      - name: Restore and save Nix store
+        id: nix-cache
+        uses: https://github.com/nix-community/cache-nix-action@v7
+        with:
+          # exact match: restore it and skip saving a new cache
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('devenv.lock', 'devenv.nix', 'devenv.yaml') }}
+          # no exact match: start from the newest cache with this prefix
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          # delete old caches under this prefix, but never the current key
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-last-accessed: P1DT12H
+          purge-primary-key: never
+
+      - name: Show cache result   # optional, handy for the first few runs
+        run: echo "hit-primary-key=${{ steps.nix-cache.outputs.hit-primary-key }} restored-key=${{ steps.nix-cache.outputs.restored-key }}"
+
+      - name: Configure(?) Devenv
+        uses: https://github.com/cachix/cachix-action@v16
         with:
           name: devenv
-      - run: nix profile add nixpkgs#devenv
+   
+      - name: Add Devenv to the shell
+        run: nix profile add nixpkgs#devenv
+        
       - run: devenv build shell
-      - shell: devenv shell -- {0}
+
+      - name: Run CI script
+        shell: devenv shell -- {0}
         run: ci
