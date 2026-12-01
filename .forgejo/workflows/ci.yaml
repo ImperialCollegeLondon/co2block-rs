@@ -9,34 +9,25 @@ jobs:
       - name: Install Nix
         uses: https://github.com/cachix/install-nix-action@v31
 
-      - name: Restore and save Nix store
-        id: nix-cache
-        uses: https://github.com/nix-community/cache-nix-action@v7
-        with:
-          # exact match: restore it and skip saving a new cache
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('devenv.lock', 'devenv.nix', 'devenv.yaml') }}
-          # no exact match: start from the newest cache with this prefix
-          restore-prefixes-first-match: nix-${{ runner.os }}-
-          # delete old caches under this prefix, but never the current key
-          purge: true
-          purge-prefixes: nix-${{ runner.os }}-
-          purge-created: 0
-          purge-last-accessed: P1DT12H
-          purge-primary-key: never
-
-      - name: Show cache result   # optional, handy for the first few runs
-        run: echo "hit-primary-key=${{ steps.nix-cache.outputs.hit-primary-key }} restored-key=${{ steps.nix-cache.outputs.restored-key }}"
-
-      - name: Configure(?) Devenv
+      - name: Configure cachix
         uses: https://github.com/cachix/cachix-action@v16
         with:
-          name: devenv
+          name: codeberg-djmaxus-co2block-rs
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          extraPullNames: devenv
    
       - name: Add Devenv to the shell
         run: nix profile add nixpkgs#devenv
+
+      - name: Enable pushing to my Cachix cache
+        run: echo '{ cachix.push = "codeberg-djmaxus-co2block-rs"; }' > devenv.local.nix
         
       - run: devenv build shell
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Run CI script
         shell: devenv shell -- {0}
         run: ci
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}

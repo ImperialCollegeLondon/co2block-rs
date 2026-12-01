@@ -37,7 +37,13 @@
     rust-script
   ];
 
-  cachix.enable = true;
+  cachix = {
+    enable = true;
+    pull = [
+      "devenv"
+      "codeberg-djmaxus-co2block-rs"
+    ];
+  };
 
   starship = {
     enable = true;
